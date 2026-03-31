@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NigeriaWager.com{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Nigeria's trusted guide to sports betting, casino bonuses, and betting tips.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:     #ffffff;
+            --bg-secondary:   #f8f9fa;
+            --bg-dark:        #1a1a2e;
+            --accent-green:   #008751;
+            --accent-gold:    #f5a623;
+            --text-primary:   #1a1a1a;
+            --text-secondary: #666666;
+            --border:         #e0e0e0;
+            --success:        #28a745;
+            --rating-star:    #ffc107;
+            --font-heading:   'Inter', sans-serif;
+            --font-body:      'Inter', sans-serif;
+            --font-mono:      'JetBrains Mono', monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            padding-bottom: 60px; /* space for responsible gambling bar */
+        }
+
+        code, pre, .mono {
+            font-family: var(--font-mono);
+        }
+
+        a {
+            color: var(--accent-green);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Header ── */
+        .site-header {
+            background: var(--bg-dark);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .site-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .site-logo span {
+            color: var(--accent-green);
+        }
+
+        .nav-toggle {
+            display: block;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        .main-nav {
+            display: none;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 99;
+        }
+
+        .main-nav.open {
+            display: block;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            padding: 0.5rem 0;
+        }
+
+        .main-nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #ffffff;
+            font-weight: 500;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255,255,255,0.05);
+            text-decoration: none;
+        }
+
+        .main-nav .active a {
+            color: var(--accent-green);
+        }
+
+        /* ── Main content ── */
+        .site-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* ── Footer ── */
+        .site-footer {
+            background: var(--bg-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 2rem 1rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.875rem;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* ── Responsible Gambling Bar ── */
+        .responsible-gambling-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111122;
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+            z-index: 200;
+            border-top: 2px solid var(--accent-green);
+        }
+
+        .responsible-gambling-bar a {
+            color: var(--accent-gold);
+        }
+
+        /* ── CTA Button ── */
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-green);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            min-height: 44px;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background: #006b41;
+            text-decoration: none;
+        }
+
+        .cta-btn--gold {
+            background: var(--accent-gold);
+            color: var(--text-primary);
+        }
+
+        .cta-btn--gold:hover {
+            background: #d99020;
+        }
+
+        /* ── Desktop ── */
+        @media (min-width: 768px) {
+            .nav-toggle {
+                display: none;
+            }
+
+            .main-nav {
+                display: block;
+                position: static;
+                border-top: none;
+            }
+
+            .main-nav ul {
+                display: flex;
+                gap: 0;
+                padding: 0;
+            }
+
+            .main-nav a {
+                padding: 0 1rem;
+                height: 60px;
+            }
+
+            .site-main {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="site-logo">Nigeria<span>Wager</span></a>
+            <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.main-nav').classList.toggle('open')">&#9776;</button>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/sports-betting/">Sports Betting</a></li>
+                    <li><a href="/casino/">Casino</a></li>
+                    <li><a href="/guides/">Guides</a></li>
+                    <li><a href="/tips/">Tips</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="/sports-betting/">Sports Betting</a></li>
+                <li><a href="/casino/">Casino</a></li>
+                <li><a href="/guides/">Guides</a></li>
+                <li><a href="/tips/">Tips</a></li>
+            </ul>
+            <p>&copy; {{ current_year }} NigeriaWager.com &mdash; All rights reserved.</p>
+            <p style="margin-top:0.5rem; font-size:0.75rem; color:rgba(255,255,255,0.4);">
+                Gambling involves risk. Only gamble with money you can afford to lose.
+            </p>
+        </div>
+    </footer>
+
+    <div class="responsible-gambling-bar">
+        18+ | Gamble Responsibly | <a href="https://www.nlrc.gov.ng/" target="_blank" rel="noopener">NLRC Licensed</a> | If you need help, visit <a href="https://www.begambleaware.org/" target="_blank" rel="noopener">BeGambleAware.org</a>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

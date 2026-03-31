@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python db/seed.py)",
+      "Bash(pg_isready)",
+      "Bash(where pg_ctl)",
+      "Bash(where psql:*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(powershell.exe -Command \"Get-Service -Name 'postgresql*' 2>&1; Get-Service -Name 'postgres*' 2>&1\" 2>&1)",
+      "Bash(cmd.exe /c \"sc query state= all\")",
+      "Bash(cmd.exe /c \"where psql\")",
+      "Bash(find \"/c/Program Files \\(x86\\)\" -name \"psql.exe\")",
+      "Read(//c//**)",
+      "Read(//d//**)",
+      "Bash(python -c \":*)",
+      "Bash(pkill -f \"python\")",
+      "Bash(find \"C:/Users/hughe/Affiliate Factory 3/Affiliate Site\" -name __pycache__ -exec rm -rf {} +)",
+      "Bash(__NEW_LINE_a15e6cd76b6c5e30__ cd:*)"
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | NigeriaWager.com{% endblock %}
+{% block meta_description %}{{ page.meta_description or '' }}{% endblock %}
+
+{% block extra_css %}
+    .breadcrumb {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb a {
+        color: var(--text-secondary);
+    }
+
+    .breadcrumb span {
+        margin: 0 0.25rem;
+    }
+
+    .guide-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .guide-header h1 {
+        font-family: var(--font-heading);
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 0.75rem;
+    }
+
+    .guide-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .guide-meta .author {
+        font-weight: 500;
+        color: var(--text-primary);
+    }
+
+    .guide-body {
+        max-width: 780px;
+    }
+
+    .guide-body h2 {
+        font-family: var(--font-heading);
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin: 2rem 0 0.75rem;
+    }
+
+    .guide-body h3 {
+        font-family: var(--font-heading);
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 1.5rem 0 0.5rem;
+    }
+
+    .guide-body p {
+        margin-bottom: 1rem;
+    }
+
+    .guide-body ul, .guide-body ol {
+        margin: 0 0 1rem 1.25rem;
+    }
+
+    .guide-body li {
+        margin-bottom: 0.375rem;
+    }
+
+    .guide-body img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 1rem 0;
+    }
+
+    .guide-body table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+        font-size: 0.9375rem;
+    }
+
+    .guide-body th, .guide-body td {
+        padding: 0.625rem 0.75rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .guide-body th {
+        background: var(--bg-secondary);
+        font-weight: 600;
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-section {
+        margin-top: 2.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 2rem;
+    }
+
+    .faq-section h2 {
+        margin-top: 0;
+    }
+
+    .faq-item {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        text-align: left;
+        padding: 1rem 0;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .faq-question::after {
+        content: '+';
+        font-size: 1.25rem;
+        font-weight: 400;
+        color: var(--text-secondary);
+        transition: transform 0.2s;
+        flex-shrink: 0;
+        margin-left: 1rem;
+    }
+
+    .faq-item.open .faq-question::after {
+        content: '−';
+    }
+
+    .faq-answer {
+        display: none;
+        padding: 0 0 1rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .faq-item.open .faq-answer {
+        display: block;
+    }
+
+    /* ── Related Bookmaker Cards ── */
+    .related-bookmakers {
+        margin-top: 2.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 2rem;
+    }
+
+    .related-bookmakers h2 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+
+    .bookmaker-cards {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .bookmaker-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .bookmaker-card-top {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .bookmaker-card-logo {
+        width: 48px;
+        height: 48px;
+        background: var(--bg-primary);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.75rem;
+        color: var(--accent-green);
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+    }
+
+    .bookmaker-card-info h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .bookmaker-card-info .rating {
+        font-size: 0.875rem;
+        color: var(--rating-star);
+    }
+
+    .bookmaker-card-bonus {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--accent-green);
+    }
+
+    .bookmaker-card-terms {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+    }
+
+    .bookmaker-card .cta-btn {
+        width: 100%;
+    }
+
+    /* ── Desktop ── */
+    @media (min-width: 768px) {
+        .guide-header h1 {
+            font-size: 2.25rem;
+        }
+
+        .guide-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .guide-sidebar {
+            position: sticky;
+            top: 80px;
+        }
+
+        .bookmaker-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .related-bookmakers {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+    }
+{% endblock %}
+
+{% block content %}
+    <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&rsaquo;</span>
+        <a href="/guides/">Guides</a>
+        <span>&rsaquo;</span>
+        {{ page.title }}
+    </nav>
+
+    <article class="guide-header">
+        <h1>{{ page.title }}</h1>
+        <div class="guide-meta">
+            <span>By <span class="author">NigeriaWager Team</span></span>
+            {% if page.published_at %}
+            <span>Published {{ page.published_at.strftime('%d %B %Y') }}</span>
+            {% endif %}
+            {% if page.updated_at %}
+            <span>Updated {{ page.updated_at.strftime('%d %B %Y') }}</span>
+            {% endif %}
+            {% if page.word_count %}
+            <span>{{ page.word_count }} words</span>
+            {% endif %}
+        </div>
+    </article>
+
+    <div class="guide-layout">
+        <div class="guide-body">
+            {{ page.content | safe }}
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Is sports betting legal in Nigeria?
+                    </button>
+                    <div class="faq-answer">
+                        Yes. Sports betting is legal and regulated in Nigeria under the National Lottery Regulatory Commission (NLRC). All bookmakers listed on NigeriaWager are licensed and regulated.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        What is the minimum deposit for Nigerian bookmakers?
+                    </button>
+                    <div class="faq-answer">
+                        Minimum deposits vary by bookmaker. SportyBet starts at ₦50, while Bet9ja and Betking start at ₦100. Most bookmakers accept OPay, PalmPay, bank transfer, and USSD deposits.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        How do I claim a welcome bonus?
+                    </button>
+                    <div class="faq-answer">
+                        Register through our affiliate link, make a qualifying first deposit, and the bonus will be credited automatically. Some bookmakers require a promo code — check the specific bookmaker review for details.
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="guide-sidebar">
+            <section class="related-bookmakers">
+                <h2>Top Bookmakers</h2>
+                <div class="bookmaker-cards">
+                    {% for bm in bookmakers %}
+                    <div class="bookmaker-card">
+                        <div class="bookmaker-card-top">
+                            <div class="bookmaker-card-logo">{{ bm.name[:3].upper() }}</div>
+                            <div class="bookmaker-card-info">
+                                <h3>{{ bm.name }}</h3>
+                                <div class="rating">&#9733; {{ bm.rating }}</div>
+                            </div>
+                        </div>
+                        {% if bm.bonuses %}
+                        <div class="bookmaker-card-bonus">{{ bm.bonuses[0].bonus_value }}</div>
+                        <div class="bookmaker-card-terms">
+                            {{ bm.bonuses[0].wagering_requirement }} wagering
+                            &middot; Min ₦{{ bm.bonuses[0].min_deposit_naira }}
+                        </div>
+                        {% endif %}
+                        <a href="{{ bm.affiliate_link }}" class="cta-btn" target="_blank" rel="noopener sponsored">
+                            Visit {{ bm.name }} &rarr;
+                        </a>
+                        <div class="bookmaker-card-terms">18+ | T&amp;Cs apply</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </aside>
+    </div>
+{% endblock %}
